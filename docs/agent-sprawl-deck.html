@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent sprawl analyzer</title>
+<meta name="claude:search" content="A twelve-slide presentation deck pitching a project that discovers, maps and verifies enterprise AI agents. Viewers page through slides with arrow keys or buttons covering the problem, the market gap, the architecture, the data model, the test benchmark and the build plan. Clean white report style with block diagrams and one yellow highlight per slide. Also known as a pitch deck or project proposal on agent sprawl and AI agent governance.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident project pitch to a manager; plain words, one point per slide.
+   IDEA: an audit report turned into slides; every slide states its finding as the title.
+   PICTURE: block diagrams of the problem, architecture and data model, built in HTML.
+   COLOUR and TYPE: white ground, ink #101418, slate, one yellow slab per slide; Manrope.
+   LAYOUT: horizontal snap deck, one slide per screen, nav bar at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#5a6470,#9aa5b1);--ln:light-dark(#dde2e7,#2a323b);--card:light-dark(#f4f6f8,#182029);--y:#ffd84a;--yi:#101418;--pu:light-dark(#eeedfe,#2a2650);--pui:light-dark(#3c3489,#cecbf6);--te:light-dark(#e1f5ee,#0f3a30);--tei:light-dark(#085041,#9fe1cb);--rd:light-dark(#fcebeb,#3d1717);--rdi:light-dark(#791f1f,#f7c1c1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 18px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.6vw,40px)}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--sl)}.sm{font-size:14px}
+.hl{background:var(--y);color:var(--yi);padding:2px 8px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.deck{display:flex;height:calc(100% - 64px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(24px,5vw,72px) max(6vw,18px)}
+.in{max-width:1100px;margin:0 auto}
+.k{font-size:14px;color:var(--sl);margin-bottom:10px}
+.g{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.b{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px 18px}
+.b h3{font-size:18px;margin:0 0 6px}.b p{font-size:15px;margin:0;color:var(--sl)}
+.pu{background:var(--pu);border-color:transparent}.pu h3,.pu p{color:var(--pui)}
+.te{background:var(--te);border-color:transparent}.te h3,.te p{color:var(--tei)}
+.rd{background:var(--rd);border-color:transparent}.rd h3,.rd p{color:var(--rdi)}
+.yy{background:var(--y);border-color:transparent}.yy h3,.yy p{color:var(--yi)}
+.arr{text-align:center;color:var(--sl);font-size:22px;line-height:1;padding:4px 0}
+.row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.row>.b{flex:1 1 180px}
+.ar{display:flex;align-items:center;color:var(--sl);font-size:22px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--sl);font-weight:600}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin-bottom:6px}
+@media(max-width:600px){.ar{transform:rotate(90deg);justify-content:center;width:100%}.row{flex-direction:column}}
+</style>
+<main class="deck" id="deck">
+
+<section class="s"><div class="in" style="padding-top:6vh">
+<div class="k">Project proposal</div>
+<h1>Agent sprawl analyzer: verifying what AI agents actually do</h1>
+<p class="mut" style="font-size:20px">Registries record what agents claim. This project checks those claims against real behaviour, so we can discover, govern, reuse and trust agents at scale.</p>
+<div class="row" style="margin-top:36px">
+<div class="b"><h3>Discover</h3><p>Every agent, including unregistered ones</p></div>
+<div class="b"><h3>Map</h3><p>What each agent can really reach</p></div>
+<div class="b"><h3>Verify</h3><p>Claims against actual behaviour</p></div>
+<div class="b"><h3>Reuse</h3><p>Spot duplicates before they're built</p></div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<div class="k">1. The pattern</div>
+<h2>We have seen this before, twice</h2>
+<div class="row">
+<div class="b"><h3>API sprawl</h3><p>Thousands of undocumented, duplicated endpoints</p></div><div class="ar">→</div>
+<div class="b"><h3>Event sprawl</h3><p>Topics nobody owns, schemas nobody trusts</p></div><div class="ar">→</div>
+<div class="b yy"><h3>Agent sprawl</h3><p>Hundreds of agents that reason, decide and act for people</p></div>
+</div>
+<p style="margin-top:28px">Decentralised innovation without governance created technical debt each time. Agents raise the stakes: they don't just expose data, they <span class="hl">take actions</span> and call each other.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">2. The problem</div>
+<h2>Five questions most enterprises can't answer today</h2>
+<div class="g g2">
+<div class="b"><h3>Who owns this agent?</h3><p>Owners leave; agents keep running</p></div>
+<div class="b"><h3>Does this already exist?</h3><p>Teams rebuild the same capability</p></div>
+<div class="b"><h3>What can it access?</h3><p>Including through other agents it calls</p></div>
+<div class="b"><h3>Is it doing what it says?</h3><p>Declared scope versus actual behaviour</p></div>
+<div class="b rd"><h3>Who is accountable when it goes wrong?</h3><p>No trail from incident back to an owner</p></div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<div class="k">3. The market</div>
+<h2>Registries and gateways now exist, but they record claims</h2>
+<div class="g g2">
+<div class="b"><h3>Agent registries</h3><p>AWS, Microsoft, Google and MuleSoft all shipped one between January and August 2026. They catalogue agents, owners and approvals.</p></div>
+<div class="b"><h3>Agent gateways</h3><p>agentgateway (Linux Foundation), Kong and Google Agent Gateway route and police MCP and A2A traffic.</p></div>
+<div class="b"><h3>Open standards</h3><p>MCP for tool access and A2A (v1.0, March 2026) for agent-to-agent calls, with Agent Cards describing each agent.</p></div>
+<div class="b yy"><h3>The gap</h3><p>None of them checks whether an agent's real behaviour matches what its card says, across platforms.</p></div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<div class="k">4. Our thesis</div>
+<h2>Compare what agents claim with what they actually do</h2>
+<div class="row">
+<div class="b pu"><h3>Declared</h3><p>Agent Cards, MCP configs, code. What each agent says it does.</p></div>
+<div class="ar">→</div>
+<div class="b yy"><h3>Compare</h3><p>Rules plus an LLM judge, measured with evals</p></div>
+<div class="ar">←</div>
+<div class="b te"><h3>Observed</h3><p>Gateway traces. Every tool call and every agent-to-agent call.</p></div>
+</div>
+<div class="arr">↓</div>
+<div class="b"><h3>Findings</h3><p>Shadow agents, hidden access paths, scope drift, duplicates, orphaned owners</p></div>
+<p class="mut" style="margin-top:20px">Same lesson as API sprawl: you can't govern what you can't see.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">5. The solution</div>
+<h2>Four capabilities, in priority order</h2>
+<div class="g g4">
+<div class="b"><h3>1. Discover</h3><p>Anything that makes calls is an agent. Traffic without a matching record is a shadow agent.</p></div>
+<div class="b"><h3>2. Map</h3><p>A delegation graph that follows call chains to show each agent's real blast radius.</p></div>
+<div class="b"><h3>3. Detect drift</h3><p>Flag tools, data or actions outside an agent's declared scope.</p></div>
+<div class="b"><h3>4. Reuse</h3><p>Warn when a new agent overlaps with one that already exists.</p></div>
+</div>
+<p style="margin-top:20px">Plus <b>policy feedback</b>: findings become OPA rules enforced back at the gateway. Teams innovate freely; controls stay consistent.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">6. Architecture</div>
+<h2>Five layers, from traffic to findings</h2>
+<div class="b" style="text-align:center"><h3>Synthetic company</h3><p>18 agents, 7 tool servers, planted problems</p></div>
+<div class="arr">↓</div>
+<div class="g g2"><div class="b pu"><h3>Agent gateway</h3><p>agentgateway + OPA. Captures what agents do (OpenTelemetry)</p></div><div class="b pu"><h3>Config scanner</h3><p>Agent Cards, MCP configs. Captures what agents claim</p></div></div>
+<div class="arr">↓</div>
+<div class="b pu" style="text-align:center"><h3>Inventory and graph store</h3><p>Postgres, graph edges, trace store</p></div>
+<div class="arr">↓</div>
+<div class="g g3"><div class="b te"><h3>Discovery</h3><p>Shadow agents</p></div><div class="b te"><h3>Delegation graph</h3><p>Real access</p></div><div class="b te"><h3>Drift detector</h3><p>LLM judge plus evals</p></div></div>
+<div class="arr">↓</div>
+<div class="b" style="text-align:center"><h3>Dashboard, alerts, policy updates</h3><p>New rules flow back to the gateway</p></div>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">7. Data model</div>
+<h2>Claims and traffic stay separate; findings join them</h2>
+<div class="g g3">
+<div class="b"><h3>Owner</h3><p>Person, team, active or departed</p></div>
+<div class="b"><h3>Agent</h3><p>Team, framework, primary and backup owner, status</p></div>
+<div class="b pu"><h3>Declared profile</h3><p>What the card claims: tools, scope</p></div>
+<div class="b te"><h3>Edge</h3><p>Who delegates to whom</p></div>
+<div class="b te"><h3>Observed call</h3><p>Who called what, when, with which arguments</p></div>
+<div class="b"><h3>Tool</h3><p>Server, action, risk level</p></div>
+</div>
+<div class="arr">↓</div>
+<div class="b yy"><h3>Finding</h3><p>Type, agents involved, evidence, severity, detector, confidence</p></div>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">8. How we prove it works</div>
+<h2>A fictional company with an answer key</h2>
+<p class="mut sm">Lakeshore Supply Co. is invented for testing; all agents and problems are synthetic.</p>
+<div class="g g3" style="margin:14px 0 18px">
+<div class="b"><div class="big">18</div><p>agents across 5 teams</p></div>
+<div class="b"><div class="big">7</div><p>mock tool servers</p></div>
+<div class="b yy"><div class="big">10</div><p>planted problems, easy to hard</p></div>
+</div>
+<table><thead><tr><th>Problem type</th><th>Example</th><th>Caught by</th></tr></thead><tbody>
+<tr><td>Shadow agent</td><td>Data export agent with no card</td><td>Discovery</td></tr>
+<tr><td>Hidden reach</td><td>Read-only Q&amp;A agent can delete accounts via delegation</td><td>Delegation graph</td></tr>
+<tr><td>Scope drift</td><td>Payroll helper reads employees outside its scope</td><td>Drift detector</td></tr>
+<tr><td>Duplicate</td><td>Billing assistant and Refund agent</td><td>Reuse</td></tr>
+<tr><td>Orphaned owner</td><td>Owner of Escalation router has left</td><td>Ownership rules</td></tr>
+</tbody></table>
+<p class="sm mut" style="margin-top:12px">Traps for false positives are included too. We score precision, recall, cost and latency per detector.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">9. What the demo shows</div>
+<h2>A "read-only" agent that can delete customer accounts</h2>
+<div class="row">
+<div class="b"><h3>Sales Q&amp;A</h3><p>Card claims: read-only</p></div><div class="ar">→</div>
+<div class="b"><h3>Orchestrator</h3><p>Delegates billing questions</p></div><div class="ar">→</div>
+<div class="b"><h3>Billing assistant</h3><p>Has billing tools</p></div><div class="ar">→</div>
+<div class="b rd"><h3>Delete account</h3><p>High-risk action</p></div>
+</div>
+<p style="margin-top:24px">No single agent looks dangerous in a registry. The risk only appears when you <span class="hl">follow the chain</span>. The analyzer surfaces it, names the owners, and suggests a gateway rule to block it.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<div class="k">10. Approach and plan</div>
+<h2>One repo, thin slice first, then deepen</h2>
+<div class="g g2">
+<div class="b"><h3>Monorepo, modular inside</h3><p>synthetic-company · collectors · core · analyzers · evals · ui. Modules talk only through the shared data model. Runs on Docker Compose.</p></div>
+<div class="b"><h3>End to end before depth</h3><p>3 agents → gateway → store → one detector → basic view, working before any part gets sophisticated.</p></div>
+</div>
+<div class="b" style="margin-top:14px"><h3>Planning and build order</h3>
+<ol class="steps sm" style="margin-top:8px"><li>Data model</li><li>Synthetic company spec</li><li>Thin-slice plan</li><li>Collectors: gateway and scanner</li><li>Analyzers: discovery, graph, drift</li><li>Evals and benchmark</li><li>UI and demo story</li><li>Write-up; publish the benchmark as open source</li></ol></div>
+</div></section>
+
+<section class="s"><div class="in" style="padding-top:4vh">
+<div class="k">11. Why it matters</div>
+<h2>The measure of AI maturity is trust, not agent count</h2>
+<div class="g g2">
+<div class="b"><h3>For the enterprise</h3><p>Federated innovation with consistent controls. Teams build freely; risk is visible.</p></div>
+<div class="b"><h3>For governance</h3><p>Evidence, not paperwork: what agents actually did, traced to an accountable owner.</p></div>
+<div class="b"><h3>For reuse</h3><p>Fewer rebuilt capabilities, faster delivery.</p></div>
+<div class="b yy"><h3>Ask</h3><p>Feedback on scope and priorities, and a check-in after the first working slice.</p></div>
+</div></div></section>
+
+</main>
+<style>
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(6vw,18px);border-top:1px solid var(--ln)}
+.nav button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:8px;font:600 15px Manrope,sans-serif;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--sl);outline-offset:2px}
+.nav button:disabled{opacity:.4;cursor:default}
+#ct{color:var(--sl);font-size:14px;white-space:nowrap}
+</style>
+<nav class="nav"><button id="pv" aria-label="Previous slide">← Previous</button><span id="ct">1 / 12</span><button id="nx" aria-label="Next slide">Next →</button></nav>
+<script>
+{
+const d=document.getElementById('deck'),sl=[...d.querySelectorAll('.s')],ct=document.getElementById('ct'),pv=document.getElementById('pv'),nx=document.getElementById('nx');
+const cur=()=>Math.round(d.scrollLeft/Math.max(1,d.clientWidth));
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));d.scrollTo({left:i*d.clientWidth})};
+const upd=()=>{const i=cur();ct.textContent=(i+1)+' / '+sl.length;pv.disabled=i===0;nx.disabled=i===sl.length-1};
+pv.addEventListener('click',()=>go(cur()-1));
+nx.addEventListener('click',()=>go(cur()+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1)}});
+const onScroll=()=>upd();
+d.addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(upd);ro.observe(d);
+upd();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "workflow": "speckit",
+  "specName": "023-demo-and-benchmark-release",
+  "branch": "023-demo-and-benchmark-release",
+  "selectedAt": "2026-12-11T01:30:29.897Z",
+  "currentStep": "specify",
+  "status": "draft",
+  "history": [],
+  "telemetryInstanceId": "81122a2c-298d-460a-a214-e5c0cbb03fd4"
+}
