@@ -41,7 +41,7 @@ description: "Task list for Repository foundation"
 
 > Write these tests FIRST and confirm they FAIL before implementation
 
-- [ ] T006 [P] [US1] Add `core/tests/test_smoke.py` asserting the package imports and reports a version
+- [x] T006 [P] [US1] Add `core/tests/test_smoke.py` asserting the package imports and reports a version
 - [ ] T007 [P] [US1] Add `ui/web/src/App.test.tsx` rendering the placeholder app
 
 ### Implementation for User Story 1
