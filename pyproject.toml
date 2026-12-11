@@ -1,0 +1,66 @@
+[project]
+name = "agent-sprawl-analyzer"
+version = "0.1.0"
+description = "Workspace root: checks what AI agents claim against what they actually do."
+requires-python = ">=3.12,<3.13"
+# Depending on every member lets a plain `uv sync` / `uv run` install the whole workspace.
+dependencies = [
+    "sprawl-core",
+    "sprawl-collectors",
+    "sprawl-analyzers",
+    "sprawl-evals",
+    "lakeshore",
+    "sprawl-api",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.17", "mypy>=1.15", "pytest>=8.3", "pre-commit>=4"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core", "collectors", "analyzers", "evals", "synthetic-company", "ui/api"]
+
+[tool.uv.sources]
+sprawl-core = { workspace = true }
+sprawl-collectors = { workspace = true }
+sprawl-analyzers = { workspace = true }
+sprawl-evals = { workspace = true }
+lakeshore = { workspace = true }
+sprawl-api = { workspace = true }
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["ui/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+files = [
+    "core/src",
+    "collectors/src",
+    "analyzers/src",
+    "evals/src",
+    "synthetic-company/src",
+    "ui/api/src",
+]
+
+[[tool.mypy.overrides]]
+module = ["sprawl_core", "sprawl_core.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = [
+    "core/tests",
+    "collectors/tests",
+    "analyzers/tests",
+    "evals/tests",
+    "synthetic-company/tests",
+    "ui/api/tests",
+]
+# Every package has a tests/test_smoke.py; importlib mode stops same-name modules clashing.
+addopts = ["--import-mode=importlib"]

@@ -23,11 +23,11 @@ description: "Task list for Repository foundation"
 
 **Purpose**: Project initialization for this feature
 
-- [ ] T001 Create root folders and `.gitignore` (include `.env`, `.venv`, `node_modules`, `dist`)
-- [ ] T002 Create root `pyproject.toml` declaring the uv workspace and shared ruff/mypy/pytest config
-- [ ] T003 [P] Create `core/pyproject.toml` and `core/src/sprawl_core/__init__.py` with version
-- [ ] T004 [P] Create packages `collectors`, `analyzers`, `evals`, `synthetic-company` (package `lakeshore`), `ui/api` (package `sprawl_api`) the same way
-- [ ] T005 [P] Scaffold `ui/web` with pnpm create vite (react-ts), add eslint and vitest
+- [x] T001 Create root folders and `.gitignore` (include `.env`, `.venv`, `node_modules`, `dist`)
+- [x] T002 Create root `pyproject.toml` declaring the uv workspace and shared ruff/mypy/pytest config
+- [x] T003 [P] Create `core/pyproject.toml` and `core/src/sprawl_core/__init__.py` with version
+- [x] T004 [P] Create packages `collectors`, `analyzers`, `evals`, `synthetic-company` (package `lakeshore`), `ui/api` (package `sprawl_api`) the same way
+- [x] T005 [P] Scaffold `ui/web` with pnpm create vite (react-ts), add eslint and vitest
 
 ---
 
@@ -41,8 +41,8 @@ description: "Task list for Repository foundation"
 
 > Write these tests FIRST and confirm they FAIL before implementation
 
-- [ ] T006 [P] [US1] Add `core/tests/test_smoke.py` asserting the package imports and reports a version
-- [ ] T007 [P] [US1] Add `ui/web/src/App.test.tsx` rendering the placeholder app
+- [x] T006 [P] [US1] Add `core/tests/test_smoke.py` asserting the package imports and reports a version
+- [x] T007 [P] [US1] Add `ui/web/src/App.test.tsx` rendering the placeholder app
 
 ### Implementation for User Story 1
 
