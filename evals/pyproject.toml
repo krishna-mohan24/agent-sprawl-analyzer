@@ -1,0 +1,13 @@
+[project]
+name = "sprawl-evals"
+version = "0.1.0"
+description = "Scores every detector against the synthetic company's answer key."
+requires-python = ">=3.12,<3.13"
+dependencies = ["sprawl-core"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+sprawl-core = { workspace = true }

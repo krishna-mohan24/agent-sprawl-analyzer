@@ -26,7 +26,7 @@ description: "Task list for Repository foundation"
 - [x] T001 Create root folders and `.gitignore` (include `.env`, `.venv`, `node_modules`, `dist`)
 - [x] T002 Create root `pyproject.toml` declaring the uv workspace and shared ruff/mypy/pytest config
 - [x] T003 [P] Create `core/pyproject.toml` and `core/src/sprawl_core/__init__.py` with version
-- [ ] T004 [P] Create packages `collectors`, `analyzers`, `evals`, `synthetic-company` (package `lakeshore`), `ui/api` (package `sprawl_api`) the same way
+- [x] T004 [P] Create packages `collectors`, `analyzers`, `evals`, `synthetic-company` (package `lakeshore`), `ui/api` (package `sprawl_api`) the same way
 - [ ] T005 [P] Scaffold `ui/web` with pnpm create vite (react-ts), add eslint and vitest
 
 ---
