@@ -11,7 +11,32 @@ Enterprises are deploying AI agents faster than they can track them. Agent regis
 | **Detect drift** | Where does an agent's behaviour go beyond what it claims? |
 | **Reuse** | Is a team about to build an agent that already exists? |
 
-> **Status: design phase.** This repository currently holds the full specification, roadmap and project rules. Implementation proceeds spec by spec (see [Roadmap](#roadmap)). The quickstart arrives with spec 001.
+> **Status: early build.** The repository foundation (spec 001) is in place. Features land spec by spec (see [Roadmap](#roadmap)).
+
+---
+
+## Quickstart
+
+**You need:** Docker (running), [uv](https://docs.astral.sh/uv/), Node 20+ and [pnpm](https://pnpm.io).
+
+```bash
+git clone https://github.com/krishna-mohan24/agent-sprawl-analyzer.git
+cd agent-sprawl-analyzer
+cp .env.example .env   # local settings; change POSTGRES_PORT if 5432 is taken
+make up                # start Postgres and wait until it is healthy
+make test              # run pytest and vitest (installs dependencies on first run)
+```
+
+| Command | What it does |
+|---|---|
+| `make up` | Start Postgres and wait until it is healthy |
+| `make down` | Stop containers and keep the data |
+| `make clean` | Stop containers and **delete** the database volume |
+| `make test` | Run pytest across all Python packages, then vitest for the web UI |
+| `make lint` | Run ruff, ruff format --check, mypy (strict for `core`) and eslint |
+| `make fmt` | Format Python and auto-fix eslint issues |
+
+To run the web UI in dev mode, use `pnpm -C ui/web dev`. Optionally, run `uv run pre-commit install` to check formatting on every commit.
 
 ---
 
@@ -83,7 +108,7 @@ The full rules are in the [constitution](.specify/memory/constitution.md). The s
 | UI | React + TypeScript + Vite, Cytoscape.js, TanStack Query, pnpm |
 | Runtime | Docker Compose on a single machine |
 
-The monorepo is planned as six modules: `synthetic-company`, `collectors`, `core`, `analyzers`, `evals` and `ui`. They exchange data only through the shared data model in `core`.
+The monorepo has six modules: `synthetic-company`, `collectors`, `core`, `analyzers`, `evals` and `ui`. They exchange data only through the shared data model in `core`.
 
 ## Roadmap
 
@@ -100,17 +125,24 @@ There are 23 specs across four milestones. Each spec becomes one pull request. T
 
 ```
 .
-├── docs/
-│   ├── agent-sprawl-deck.html   # Project pitch deck (open in a browser)
-│   └── roadmap.md               # Milestones, spec index, problem coverage
-├── specs/NNN-name/              # One folder per spec (GitHub Spec Kit format)
-│   ├── spec.md                  #   What and why: user stories, acceptance scenarios
-│   ├── plan.md                  #   How: design and constitution check
-│   └── tasks.md                 #   Step-by-step checklist
-└── .specify/
-    ├── memory/constitution.md   # Project rules that govern every spec and PR
-    └── templates/               # Spec Kit templates
+├── core/                 # sprawl_core: shared data model; the only package others import
+├── collectors/           # sprawl_collectors: trace ingestion and config scanning
+├── analyzers/            # sprawl_analyzers: detectors that emit findings
+├── evals/                # sprawl_evals: scores detectors against the answer key
+├── synthetic-company/    # lakeshore: Lakeshore Supply Co. agents, tools, scenarios
+├── ui/
+│   ├── api/              # sprawl_api: read API for the web UI
+│   └── web/              # React + TypeScript + Vite app
+├── docs/                 # Project deck and roadmap
+├── specs/NNN-name/       # One folder per spec: spec.md, plan.md, tasks.md
+├── .specify/             # Constitution and Spec Kit templates
+├── pyproject.toml        # uv workspace root and shared ruff/mypy/pytest config
+├── docker-compose.yml    # Local stack (Postgres 16 for now)
+├── Makefile              # up, down, clean, test, lint, fmt
+└── .env.example          # Every environment variable, documented
 ```
+
+Each Python module is a uv workspace member with a `src/` layout and its own `tests/`.
 
 ## Contributing
 
