@@ -120,3 +120,7 @@ There are 23 specs across four milestones. Each spec becomes one pull request. T
 4. Open a PR. The spec's acceptance scenarios are the review checklist. CI must pass `make lint`, `make test` and `make eval` (fake mode).
 
 Specs follow the [GitHub Spec Kit](https://github.com/github/spec-kit) layout and read fine in any Markdown viewer.
+
+## License
+
+[MIT](LICENSE)
